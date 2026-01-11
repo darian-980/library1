@@ -1,3 +1,5 @@
+import { createEventListeners } from './formvalidation.js';
+
 const form = document.getElementById('bookForm');
 const tableBody = document.getElementById('bookTable').querySelector('tbody');
 
@@ -63,14 +65,14 @@ function displayTable() {
 
         const deleteBook = document.createElement("button");
         deleteBook.textContent = "Remove";
-        deleteBook.addEventListener("click", function(){
+        deleteBook.addEventListener("click", function () {
             deleteBookFunc(book.id);
         });
         row.appendChild(deleteBook);
 
         const readToggle = document.createElement("button");
         readToggle.textContent = "changeRead";
-        readToggle.addEventListener("click", function() {
+        readToggle.addEventListener("click", function () {
             book.flipRead();
         });
         console.log(book + ".flipRead()");
@@ -105,6 +107,36 @@ displayTable(); // display table on pageload
 //         return true
 //     }
 // }
+
+// const bookform = document.getElementById('bookForm');
+// const author = document.getElementById("author");
+// const authorError = document.querySelector("#author + span"); //selects the span element with class error that follows an element with the author id
+
+// author.addEventListener("input", (event) => {
+//     if (author.validity.valid) { 
+//         authorError.textContent = ""; //removes error message if there is
+//         authorError.className = ""; //applies only the error class (without specifying the active class so that active class is removed)
+//     } else {
+//         showError();
+//     }
+// });
+
+// bookform.addEventListener("submit", (event) => {
+//     if (!author.validity.valid){
+//         showError();
+//         event.preventDefault(); //prevent form submission\
+//     }
+// });
+
+// function showError() {
+//     if (author.validity.valueMissing){
+//         authorError.textContent = "You need to enter an author name";
+//     }
+//     authorError.className = "error active" //applies both the error and active class
+// } 
+
+createEventListeners();
+
 
 
 

@@ -1,22 +1,22 @@
 * {
-  margin: 0;
-  padding: 0;
-  font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
 }
 
-.main-bg{
+.main-bg {
     background-color: #e3d5ca;
 }
 
-.container{
+.container {
     display: grid;
     grid-template-columns: 100vw;
     grid-template-rows: auto;
     /* place-items: center; */
-    
+
 }
 
-.middle-grid{
+.middle-grid {
     padding: 20px;
     padding-top: 5vh;
     grid-column: 1/2;
@@ -27,27 +27,60 @@
     min-width: 300px;
 }
 
-.formClass{
+.formClass {
     line-height: 0.8;
 }
 
-.formClass > div > input{
+.formClass>div>input {
     margin-bottom: 1em;
 }
 
-.formClass > div{
+.formClass>div>div {
+    margin-bottom: 1em;
+}
+
+
+.formClass>div {
     display: flex;
     justify-content: space-between;
     gap: 1em;
 }
 
-.class-read{
-    justify-content:center;
+.class-read {
+    justify-content: center;
 }
 
-#bookTable{
+#bookTable {
     width: 100%;
-    
+
 }
 
+input:invalid {
+    border-color: #990000;
+    /* background-color: #ffdddd; */
+}
 
+input:focus:invalid {
+    outline: none;
+}
+
+.error {
+    width: 100%;
+    padding: 0;
+
+    font-size: 80%;
+    color: white;
+    background-color: #990000;
+    border-radius: 0 0 5px 5px;
+
+    box-sizing: border-box;
+}
+
+.error.active {
+    padding: 0.3em;
+}
+
+.inputFLEX {
+    display: flex;
+    flex-direction: column;
+}
